@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Strat Dashboard - Kane Adams</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <h1>Strat Trading Dashboard</h1>
+  <div id="theme-toggle-wrapper">
+    <button id="theme-toggle-btn" aria-label="Toggle light/dark mode">🌓 Toggle Theme</button>
+  </div>
+
+  <div class="sub-panel">
+  <h3>Observed Ticker + Setups</h3>
+  <input type="text" id="observedTickerInput" placeholder="Enter stock symbol (e.g. SPY)" maxlength="5" />
+
+  <label for="observed-timeframe">Select Timeframe:</label>
+  <select id="observed-timeframe">
+    <option value="">-- Select Timeframe --</option>
+    <option value="15min">15min</option>
+    <option value="30min">30min</option>
+    <option value="1H">1H</option>
+    <option value="4H">4H</option>
+    <option value="Daily">Daily</option>
+    <option value="Weekly">Weekly</option>
+    <option value="Monthly">Monthly</option>
+  </select>
+
+  <div class="tag-buttons" id="observedSetupTags">
+    <button type="button" class="setup-tag" data-value="2-1-2" tabindex="0">⚡️ 2-1-2</button>
+    <button type="button" class="setup-tag" data-value="3-1-2">⚡️ 3-1-2</button>
+    <button type="button" class="setup-tag" data-value="1-2-2">⚡️ 1-2-2</button>
+    <button type="button" class="setup-tag" data-value="3-2-2">⚡️ 3-2-2</button>
+    <button type="button" class="setup-tag" data-value="3-2">⚡️ 3-2</button>
+    <button type="button" class="setup-tag" data-value="2-2 Rev">⚡️ 2-2 Reversal</button>
+    <button type="button" class="setup-tag" data-value="2-2-2 RJ">⚡️ 2-2-2 RJ</button>
+    </div>
+
+  <p id="setup-count">Setup selected: 0</p>
+
+  <div class="button-group">
+    <button id="logObservedBtn">Log Observed Setups</button>
+    <button id="clear-observed-btn" type="button">Clear Setups</button>
+    <button id="export-observed-btn">Export Observed Setups</button>
+  </div>
+
+  <div id="observed-filters" style="margin: 1rem 0; display: flex; flex-direction: column; gap: 0.5rem;">
+    <input type="text" id="filter-observed-setup" placeholder="Filter by Setup (e.g. 2-1-2)" />
+    <select id="sort-observed">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+      </select>
+    </div>
+
+  <div id="observedListWrapper" class="scrollable-list-wrapper">
+  <ul id="observedList"></ul>
+  </div>
+</div>
+</section>
+
+<!-- Profit Calculator -->
+ <section id="profit-section">
+  <h2>Profit Calculator</h2>
+  <form id="profit-form">
+
+    <label for="trade-ticker">Ticker Symbol:</label>
+    <input type="text" id="trade-ticker" name="trade-ticker" placeholder="e.g. QQQ" required />
+
+  <input type="hidden" id="setup-select" name="setup-select" required />
+
+    <label for="entry">Entry Price ($):</label>
+    <input type="number" id="entry" name="entry" step="0.01" required />
+
+    <label for="exit">Exit Price ($):</label>
+    <input type="number" id="exit" name="exit" step="0.01" required />
+
+    <label for="contracts">Contracts:</label>
+    <input type="number" id="contracts" name="contracts" min="1" value="1" required />
+
+    <label for="multiplier">Contract Multiplier ($):</label>
+    <input type="number" id="multiplier" name="multiplier" value="100" required />
+
+    <div id="profit-buttons" style="display: flex; gap: 10px; margin-top: 10px;">
+      <button type="submit" class="btn-matched">Calculate Profit</button>
+      <button type="button" id="clear-fields-btn" class="btn-matched">Clear Fields</button>
+  </div>
+</form>
+
+  <p id="profit-result"></p>
+  <h3>Trade History</h3>
+
+  <div id="tradeHistoryWrapper" class="scrollable-list-wrapper">
+    <ul id="trade-history"></ul>
+  </div>
+
+  <p id="running-total"><strong>Total P/L:</strong> $0.00</p>
+  <button type="button" id="clear-history-btn">Clear Trading History</button>
+  <button type="button" id="export-csv-btn" title="Download your trade history as a CSV file">Export Trading History</button>
+ </section>
+
+  <div id="trade-filters">
+    <h4 class="section-heading">Filter Trade History</h4>
+    <label for="filter-ticker">Filter by Ticker:</label>
+    <input type="text" id="filter-ticker" placeholder="e.g. QQQ" />
+
+    <label for="filter-setup">Filter by Setup:</label>
+    <select id="filter-setup">
+        <option value="">All</option>
+        <option value="2-1-2">2-1-2</option>
+        <option value="3-1-2">3-1-2</option>
+        <option value="1-2-2">1-2-2</option>
+        <option value="3-2-2">3-2-2</option>
+        <option value="2-2 Rev">2-2 Reversal</option>
+        <option value="2-2-2 RJ">2-2-2 RJ</option>
+      </select>
+    </div>
+
+<div id="filter-controls" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+    <button type="button" id="reset-filters-btn">Reset Filters</button>
+    <select id="sort-date">
+      <option value="newest">Newest First</option>
+      <option value="oldest">Oldest First</option>
+    </select>
+</div>
+
+    <p id="filter-status" style="margin-top: 10px; font-style: italic; color: #555;"></p>
+
+  <h3>Profit Chart</h3>
+  <div id="profitChartContainer">
+    <canvas id="profitChart" width="250"></canvas>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
